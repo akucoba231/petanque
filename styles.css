@@ -140,25 +140,23 @@ nav {
     background: rgba(240, 240, 240, .7);
     text-align: center;
     padding: 20px;
-
-    position: absolute;
+    position: relative;
     width: 100%;
-    bottom: 3%;
-    left: 50%;
-    white-space: nowrap;
+    box-sizing: border-box;
+    margin-bottom: 16px;
     overflow: hidden;
-    transform-origin: left;
-    transform: translate(-50%, 0);
-    animation: swipe 2s 1;
+    animation: fadeInDown 0.8s ease-out both;
 }
 
-@keyframes swipe {
+@keyframes fadeInDown {
     0% {
-        width: 0%;
+        opacity: 0;
+        transform: translateY(-20px);
     }
 
     100% {
-        width: 100%;
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -1101,4 +1099,148 @@ textarea.input-style {
 .newStyle {
     position: sticky;
     top: var(--heightNav);
+}
+
+/* --- IMAGE PREVIEW FULLSCREEN + ZOOM --- */
+.img-previewable {
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+}
+
+.img-previewable:active {
+    opacity: 0.85;
+}
+
+.img-preview-hint {
+    font-size: 0.78rem;
+    color: #666;
+    text-align: center;
+    margin: 6px 0 0;
+    font-style: italic;
+}
+
+.img-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    flex-direction: column;
+    touch-action: none;
+}
+
+.img-modal.active {
+    display: flex;
+    animation: imgModalFadeIn 0.2s ease-out;
+}
+
+@keyframes imgModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.img-modal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    z-index: 2;
+}
+
+.img-modal-zoom-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.img-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.img-modal-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.img-modal-btn:active {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.img-modal-close {
+    background: rgba(231, 76, 60, 0.85);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.img-modal-stage {
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+}
+
+.img-modal-stage:active {
+    cursor: grabbing;
+}
+
+#img-modal-target {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: transform;
+}
+
+/* --- VIDEO LOKAL + TOMBOL FULLSCREEN --- */
+.video-wrapper video.video-local {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    background: #000;
+    object-fit: contain;
+}
+
+.btn-video-fullscreen {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-video-fullscreen:active {
+    background: rgba(0, 0, 0, 0.9);
 }
