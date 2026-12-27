@@ -52,6 +52,10 @@
         </div> -->
 
         <div id="home" class="content">
+    <div class="hero-banner">
+        <h2>Latihan Teknik Pointing & Shooting</h2>
+        <p>untuk Atlet Usia 16-20 Tahun</p>
+    </div>
     <div class="page-padding">
         <div class="home-profile-header">
             <div class="greeting">
@@ -585,6 +589,22 @@
     </div>
 </div>
 
+</div>
+
+<!-- Modal Preview Gambar Fullscreen + Zoom -->
+<div id="image-preview-modal" class="img-modal" aria-hidden="true">
+    <div class="img-modal-toolbar">
+        <span id="img-modal-zoom-label" class="img-modal-zoom-label">100%</span>
+        <div class="img-modal-actions">
+            <button type="button" class="img-modal-btn" onclick="zoomImagePreview(-0.5)" title="Zoom Out">−</button>
+            <button type="button" class="img-modal-btn" onclick="zoomImagePreview(0.5)" title="Zoom In">+</button>
+            <button type="button" class="img-modal-btn" onclick="resetImagePreview()" title="Reset">↺</button>
+            <button type="button" class="img-modal-btn img-modal-close" onclick="closeImagePreview()" title="Tutup">✕</button>
+        </div>
+    </div>
+    <div id="img-modal-stage" class="img-modal-stage">
+        <img id="img-modal-target" src="" alt="Preview Gambar">
+    </div>
 </div>
 
 <script type="text/javascript" src="dataModelLatihan.js"></script>
