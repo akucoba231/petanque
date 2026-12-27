@@ -956,34 +956,52 @@ function openDetailLatihanKeterampilan(id) {
     const containerGambar = document.querySelector('#utama #d-container-gambar');
     if (data.gambar && data.gambar !== "") {
         containerGambar.classList.remove('placeholder-media'); // Hilangkan border dashed
-        containerGambar.innerHTML = `<img src="ilustrasi/${data.gambar}" class="img-fluid" alt="Ilustrasi">`;
+        const imgSrc = data.gambar.includes('/') ? data.gambar : `ilustrasi/${data.gambar}`;
+        containerGambar.innerHTML = `
+            <img src="${imgSrc}" class="img-fluid img-previewable" alt="Ilustrasi ${data.model}" onclick="openImagePreview(this.src, this.alt)">
+            <p class="img-preview-hint">🔍 Ketuk gambar untuk memperbesar &amp; zoom</p>
+        `;
     } else {
         containerGambar.innerHTML = "Gambar Ilustrasi"; // Teks default
     }
 
-    // --- RENDER VIDEO (Google Drive Support) ---
+    // --- RENDER VIDEO (Google Drive iframe / Video lokal HTML5) ---
     const containerVideo = document.querySelector('#utama #d-container-video');
-    if (data.video && data.video !== "") {
+    if (data.video && data.video.trim() !== "") {
         containerVideo.classList.remove('placeholder-media');
         
-        let videoUrl = data.video;
-        // Logika konversi link Google Drive (dari /view ke /preview)
-        if (videoUrl.includes('drive.google.com')) {
-            videoUrl = videoUrl.replace('/view', '/preview').replace('file/d/', 'file/d/').split('?')[0] + "?hl=id";
+        let videoUrl = data.video.trim();
+        const isHttpUrl = /^https?:\/\//i.test(videoUrl);
+
+        if (isHttpUrl) {
+            // Logika konversi link Google Drive (dari /view ke /preview)
+            if (videoUrl.includes('drive.google.com')) {
+                videoUrl = videoUrl.replace('/view', '/preview').replace('file/d/', 'file/d/').split('?')[0] + "?hl=id";
+            }
+
+            containerVideo.innerHTML = `
+            <div class="video-wrapper">
+            <iframe 
+            src="${videoUrl}" 
+            width="100%" 
+            height="100%" 
+            frameborder="0" 
+            allowfullscreen>
+            </iframe>
+            </div>
+            `;
+        } else {
+            // Path lokal -> gunakan tag <video> dengan ukuran sama persis (.video-wrapper) + tombol fullscreen JS
+            containerVideo.innerHTML = `
+            <div class="video-wrapper">
+                <video class="video-local" controls playsinline preload="metadata">
+                    <source src="${videoUrl}">
+                    Browser Anda tidak mendukung pemutar video HTML5.
+                </video>
+                <button type="button" class="btn-video-fullscreen" onclick="toggleVideoFullscreen(this)" title="Fullscreen">⛶ Fullscreen</button>
+            </div>
+            `;
         }
-
-        containerVideo.innerHTML = `
-        <div class="video-wrapper">
-        <iframe 
-        src="${videoUrl}" 
-        width="100%" 
-        height="100%" 
-        frameborder="0" 
-
-        allowfullscreen>
-        </iframe>
-        </div>
-        `;
     } else {
         containerVideo.innerHTML = "Video Tutorial"; // Teks default
     }
@@ -2405,4 +2423,191 @@ function exportRiwayatKeXLSX() {
     document.body.removeChild(link);
 
     toast("File Excel berhasil diekspor!");
+}
+
+// ======================================================
+// PREVIEW GAMBAR FULLSCREEN + ZOOM (IN / OUT / PAN)
+// ======================================================
+const imgPreviewState = {
+    scale: 1,
+    minScale: 1,
+    maxScale: 5,
+    translateX: 0,
+    translateY: 0,
+    isDragging: false,
+    startX: 0,
+    startY: 0,
+    pinchStartDist: 0,
+    pinchStartScale: 1
+};
+
+function applyImagePreviewTransform() {
+    const img = document.getElementById('img-modal-target');
+    const label = document.getElementById('img-modal-zoom-label');
+    if (!img) return;
+    if (imgPreviewState.scale <= 1) {
+        imgPreviewState.translateX = 0;
+        imgPreviewState.translateY = 0;
+    }
+    img.style.transform = `translate(${imgPreviewState.translateX}px, ${imgPreviewState.translateY}px) scale(${imgPreviewState.scale})`;
+    if (label) {
+        label.textContent = `${Math.round(imgPreviewState.scale * 100)}%`;
+    }
+}
+
+function openImagePreview(src, alt = 'Preview Gambar') {
+    const modal = document.getElementById('image-preview-modal');
+    const img = document.getElementById('img-modal-target');
+    if (!modal || !img) return;
+
+    img.src = src;
+    img.alt = alt;
+    resetImagePreview();
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeImagePreview() {
+    const modal = document.getElementById('image-preview-modal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+}
+
+function zoomImagePreview(delta) {
+    const next = Math.min(imgPreviewState.maxScale, Math.max(imgPreviewState.minScale, +(imgPreviewState.scale + delta).toFixed(2)));
+    imgPreviewState.scale = next;
+    applyImagePreviewTransform();
+}
+
+function resetImagePreview() {
+    imgPreviewState.scale = 1;
+    imgPreviewState.translateX = 0;
+    imgPreviewState.translateY = 0;
+    applyImagePreviewTransform();
+}
+
+(function initImagePreviewEvents() {
+    const stage = document.getElementById('img-modal-stage');
+    const modal = document.getElementById('image-preview-modal');
+    if (!stage || !modal) return;
+
+    // Tutup jika klik area kosong gelap di sekitar gambar
+    stage.addEventListener('click', (e) => {
+        if (e.target === stage && imgPreviewState.scale === 1) {
+            closeImagePreview();
+        }
+    });
+
+    // Double click untuk toggle zoom 1x / 2x
+    stage.addEventListener('dblclick', () => {
+        if (imgPreviewState.scale > 1) {
+            resetImagePreview();
+        } else {
+            imgPreviewState.scale = 2;
+            applyImagePreviewTransform();
+        }
+    });
+
+    // Scroll wheel zoom (desktop)
+    stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.3 : -0.3;
+        zoomImagePreview(delta);
+    }, { passive: false });
+
+    // Drag/pan dengan mouse
+    stage.addEventListener('mousedown', (e) => {
+        if (imgPreviewState.scale <= 1) return;
+        imgPreviewState.isDragging = true;
+        imgPreviewState.startX = e.clientX - imgPreviewState.translateX;
+        imgPreviewState.startY = e.clientY - imgPreviewState.translateY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!imgPreviewState.isDragging) return;
+        imgPreviewState.translateX = e.clientX - imgPreviewState.startX;
+        imgPreviewState.translateY = e.clientY - imgPreviewState.startY;
+        applyImagePreviewTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+        imgPreviewState.isDragging = false;
+    });
+
+    // Pinch-to-zoom & drag dengan sentuhan (mobile / WebView)
+    stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            imgPreviewState.pinchStartDist = Math.hypot(dx, dy);
+            imgPreviewState.pinchStartScale = imgPreviewState.scale;
+            imgPreviewState.isDragging = false;
+        } else if (e.touches.length === 1 && imgPreviewState.scale > 1) {
+            imgPreviewState.isDragging = true;
+            imgPreviewState.startX = e.touches[0].clientX - imgPreviewState.translateX;
+            imgPreviewState.startY = e.touches[0].clientY - imgPreviewState.translateY;
+        }
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && imgPreviewState.pinchStartDist > 0) {
+            e.preventDefault();
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            const nextScale = imgPreviewState.pinchStartScale * (dist / imgPreviewState.pinchStartDist);
+            imgPreviewState.scale = Math.min(imgPreviewState.maxScale, Math.max(imgPreviewState.minScale, nextScale));
+            applyImagePreviewTransform();
+        } else if (e.touches.length === 1 && imgPreviewState.isDragging) {
+            e.preventDefault();
+            imgPreviewState.translateX = e.touches[0].clientX - imgPreviewState.startX;
+            imgPreviewState.translateY = e.touches[0].clientY - imgPreviewState.startY;
+            applyImagePreviewTransform();
+        }
+    }, { passive: false });
+
+    stage.addEventListener('touchend', () => {
+        imgPreviewState.isDragging = false;
+        imgPreviewState.pinchStartDist = 0;
+    });
+
+    // Tutup dengan tombol Escape
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeImagePreview();
+        }
+    });
+})();
+
+// ======================================================
+// FULLSCREEN VIDEO LOKAL (JS)
+// ======================================================
+function toggleVideoFullscreen(btn) {
+    const wrapper = btn.closest('.video-wrapper');
+    const videoEl = wrapper ? wrapper.querySelector('video') : null;
+    if (!videoEl) return;
+
+    const fsElement = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    if (fsElement) {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+        }
+        return;
+    }
+
+    if (videoEl.requestFullscreen) {
+        videoEl.requestFullscreen();
+    } else if (videoEl.webkitRequestFullscreen) {
+        videoEl.webkitRequestFullscreen();
+    } else if (videoEl.msRequestFullscreen) {
+        videoEl.msRequestFullscreen();
+    } else if (videoEl.webkitEnterFullscreen) {
+        // Fallback khusus iOS Safari
+        videoEl.webkitEnterFullscreen();
+    }
 }
