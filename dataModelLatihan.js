@@ -1317,6 +1317,7 @@ let dataModelLatihan = [...segment1, ...segment2, ...segment3, ...segment4, ...s
 // - Jika path lokal (misal "videos/model_1.mp4") -> otomatis pakai <video>
 // regex mengambil property number dari nama model latihan untuk melakukan pencocokan
 // ======================================================
+/*
 const videoOverrideByModel = {
   1: "https://drive.google.com/file/d/1rE6fGASt4OX-qXQR_74rjcLZbeXH2gk8/view", // ID 1
   2: "https://drive.google.com/file/d/1em5MASCbbAkGGEkowOzl7z18Fvt4PU0K/view", // ID 2
@@ -1328,6 +1329,19 @@ const videoOverrideByModel = {
   8: "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view", // ID 14-17
   9: "https://drive.google.com/file/d/1paox5yu-kZ-YtG9TlluzUoxP75YDk3Kr/view", // ID 18-20
   10: "https://drive.google.com/file/d/1nsArO79GaHog7AY2AanjJE9kIqFpNlQ5/view" // ID 21-25
+};*/
+
+const videoOverrideByModel = {
+  1: "videos/model_1.mp4",  // ID 1
+  2: "videos/model_2.mp4",  // ID 2
+  3: "videos/model_3.mp4",  // ID 3
+  4: "videos/model_4.mp4",  // ID 4-6
+  5: "videos/model_5.mp4",  // ID 7
+  6: "videos/model_6.mp4",  // ID 8-9
+  7: "videos/model_7.mp4",  // ID 10-13
+  8: "videos/model_8.mp4",  // ID 14-17
+  9: "videos/model_9.mp4",  // ID 18-20
+  10: "videos/model_10.mp4" // ID 21-25
 };
 
 function getModelGroupNumber(item) {
