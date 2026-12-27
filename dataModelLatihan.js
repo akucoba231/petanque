@@ -4,7 +4,7 @@ let segment1 = [
     "model": "MODEL LATIHAN I",
     "nama": "DRILL POINT-SHOOT TRANSITION",
     "tujuan_utama": "Melatih Transisi tantara teknik pointing dan shooting",
-    "gambar": "1.png",
+    "gambar": "assets_generated/model_1.webp",
     "video": "https://drive.google.com/file/d/1rE6fGASt4OX-qXQR_74rjcLZbeXH2gk8/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -48,7 +48,7 @@ let segment1 = [
     "model": "MODEL LATIHAN 2",
     "nama": "DRILL TACTICAL POINTING - SHOOTING",
     "tujuan_utama": "Melatih lemparan Pointing dan shooting untuk mendapatkan poin.",
-    "gambar": "2.png",
+    "gambar": "assets_generated/model_2.webp",
     "video": "https://drive.google.com/file/d/1em5MASCbbAkGGEkowOzl7z18Fvt4PU0K/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -96,7 +96,7 @@ let segment1 = [
     "model": "MODEL LATIHAN 3",
     "nama": "DRILL  SHOOTING – POINTING Recovery",
     "tujuan_utama": "Melatih lemparan shooting untuk mengeluarkan bosi sasaran dan mendapatkan poin.",
-    "gambar": "3.png",
+    "gambar": "assets_generated/model_3.webp",
     "video": "https://drive.google.com/file/d/1MkliBQ-JTUErpewaavfzn5PrnuOHKjWv/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -147,7 +147,7 @@ let segment2 = [
     "model": "MODEL LATIHAN 4 - (SITUASI - 1)",
     "nama": "DRILL DECISION TRAINING",
     "tujuan_utama": "MELATIH PENGAMBILAN KEPUTUSAN ANTARA POINTING DAN SHOOTING",
-    "gambar": "4.png",
+    "gambar": "assets_generated/model_4.webp",
     "video": "https://drive.google.com/file/d/1rNwrjCoORqpOqdEF08zlCPaCjT6PiLtq/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -196,7 +196,7 @@ let segment2 = [
     "model": "MODEL LATIHAN 4 - (SITUASI - 2)",
     "nama": "DRILL DECISION TRAINING",
     "tujuan_utama": "MELATIH PENGAMBILAN KEPUTUSAN ANTARA POINTING DAN SHOOTING",
-    "gambar": "4.png",
+    "gambar": "assets_generated/model_5.webp",
     "video": "https://drive.google.com/file/d/1rNwrjCoORqpOqdEF08zlCPaCjT6PiLtq/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -245,7 +245,7 @@ let segment2 = [
     "model": "MODEL LATIHAN 4 - (SITUASI - 3)",
     "nama": "DRILL DECISION TRAINING",
     "tujuan_utama": "MELATIH PENGAMBILAN KEPUTUSAN ANTARA POINTING DAN SHOOTING",
-    "gambar": "4.png",
+    "gambar": "assets_generated/model_6.webp",
     "video": "https://drive.google.com/file/d/1rNwrjCoORqpOqdEF08zlCPaCjT6PiLtq/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -297,7 +297,7 @@ let segment3 = [
     "model": "MODEL LATIHAN 5",
     "nama": "DRILL BLOCKING POINTING - SHOOTING",
     "tujuan_utama": "Melatih Keterampilan Penempatan Bosi",
-    "gambar": "5.png",
+    "gambar": "assets_generated/model_7.webp",
     "video": "https://drive.google.com/file/d/1PK0SxzsEy2vRX2RiJVqdRdcCloFNVT0R/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -345,7 +345,7 @@ let segment4 = [
     "model": "MODEL LATIHAN 6 - (Jarak 6 Meter – 8 Meter)",
     "nama": "DRILL DISTANCE COMBINATION TRAINING",
     "tujuan_utama": "MELATIH KOMBINASI TEKNIK LEMPARAN PADA BERBAGAI JARAK",
-    "gambar": "6.png",
+    "gambar": "assets_generated/model_8.webp",
     "video": "https://drive.google.com/file/d/1lYW4DszI1518vFzjeLPSyxRXSMTduW-D/view",
     "perlengkapan": [
       "Atlet berjumlah 2 orang",
@@ -412,7 +412,7 @@ let segment4 = [
     "model": "MODEL LATIHAN 6 - (Jarak 9 Meter)",
     "nama": "DRILL DISTANCE COMBINATION TRAINING",
     "tujuan_utama": "MELATIH KOMBINASI TEKNIK LEMPARAN PADA BERBAGAI JARAK",
-    "gambar": "6.png",
+    "gambar": "assets_generated/model_9.webp",
     "video": "https://drive.google.com/file/d/1lYW4DszI1518vFzjeLPSyxRXSMTduW-D/view",
     "perlengkapan": [
       "Atlet berjumlah 2 orang",
@@ -483,7 +483,7 @@ let segment5 = [
     "model": "MODEL LATIHAN 7 - (Jarak 6m Situasi - 1)",
     "nama": "DRILL PRESSURE SITUATION TRAINING",
     "tujuan_utama": "MELATIH TEKNIK LEMPARAN DENGAN TEKANAN (OBSTACLE)",
-    "gambar": "7.png",
+    "gambar": "assets_generated/model_10.webp",
     "video": "https://drive.google.com/file/d/1DbrHXwU61w9kfxOEb7AdVj3EeFDgIhqL/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -533,7 +533,7 @@ let segment5 = [
     "model": "MODEL LATIHAN 7 - (Jarak 7m Situasi - 2)",
     "nama": "DRILL PRESSURE SITUATION TRAINING",
     "tujuan_utama": "MELATIH TEKNIK LEMPARAN DENGAN TEKANAN (OBSTACLE)",
-    "gambar": "7.png",
+    "gambar": "assets_generated/model_11.webp",
     "video": "https://drive.google.com/file/d/1DbrHXwU61w9kfxOEb7AdVj3EeFDgIhqL/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -583,7 +583,7 @@ let segment5 = [
     "model": "MODEL LATIHAN 7 - (Jarak 8m Situasi - 4)",
     "nama": "DRILL PRESSURE SITUATION TRAINING",
     "tujuan_utama": "MELATIH TEKNIK LEMPARAN DENGAN TEKANAN (OBSTACLE)",
-    "gambar": "7.png",
+    "gambar": "assets_generated/model_12.webp",
     "video": "https://drive.google.com/file/d/1DbrHXwU61w9kfxOEb7AdVj3EeFDgIhqL/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -633,7 +633,7 @@ let segment5 = [
     "model": "MODEL LATIHAN 7 - (Jarak 9m Situasi - 4)",
     "nama": "DRILL PRESSURE SITUATION TRAINING",
     "tujuan_utama": "MELATIH TEKNIK LEMPARAN DENGAN TEKANAN (OBSTACLE)",
-    "gambar": "7.png",
+    "gambar": "assets_generated/model_13.webp",
     "video": "https://drive.google.com/file/d/1DbrHXwU61w9kfxOEb7AdVj3EeFDgIhqL/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -686,7 +686,7 @@ let segment6 = [
     "model": "MODEL LATIHAN 8 - (Jarak 6meter)",
     "nama": "DRILL ALTERNATING TRAINING",
     "tujuan_utama": "MELATIH RITME TEKNIK LEMPARAN",
-    "gambar": "8.png",
+    "gambar": "assets_generated/model_14.webp",
     "video": "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -732,7 +732,7 @@ let segment6 = [
     "model": "MODEL LATIHAN 8 - (Jarak 7meter)",
     "nama": "DRILL ALTERNATING TRAINING",
     "tujuan_utama": "MELATIH RITME TEKNIK LEMPARAN",
-    "gambar": "8.png",
+    "gambar": "assets_generated/model_15.webp",
     "video": "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -778,7 +778,7 @@ let segment6 = [
     "model": "MODEL LATIHAN 8 - (Jarak 8meter)",
     "nama": "DRILL ALTERNATING TRAINING",
     "tujuan_utama": "MELATIH RITME TEKNIK LEMPARAN",
-    "gambar": "8.png",
+    "gambar": "assets_generated/model_16.webp",
     "video": "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -824,7 +824,7 @@ let segment6 = [
     "model": "MODEL LATIHAN 8 - (Jarak 9meter)",
     "nama": "DRILL ALTERNATING TRAINING",
     "tujuan_utama": "MELATIH RITME TEKNIK LEMPARAN",
-    "gambar": "8.png",
+    "gambar": "assets_generated/model_17.webp",
     "video": "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 2 buah",
@@ -873,7 +873,7 @@ let segment7 = [
     "model": "MODEL LATIHAN 9 - (Situasi 1 (6-7m))",
     "nama": "DRILL TARGET ZONA TRAINING",
     "tujuan_utama": "MELATIH PRESISI LEMPARAN SESUAI ARAH TARGET",
-    "gambar": "9.png",
+    "gambar": "assets_generated/model_18.webp",
     "video": "https://drive.google.com/file/d/1paox5yu-kZ-YtG9TlluzUoxP75YDk3Kr/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 4 buah",
@@ -924,7 +924,7 @@ let segment7 = [
     "model": "MODEL LATIHAN 9 - (Situasi 2 (7-8m))",
     "nama": "DRILL TARGET ZONA TRAINING",
     "tujuan_utama": "MELATIH PRESISI LEMPARAN SESUAI ARAH TARGET",
-    "gambar": "9.png",
+    "gambar": "assets_generated/model_19.webp",
     "video": "https://drive.google.com/file/d/1paox5yu-kZ-YtG9TlluzUoxP75YDk3Kr/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 4 buah",
@@ -976,7 +976,7 @@ let segment7 = [
     "model": "MODEL LATIHAN 9 - (Situasi 3 (8-9m))",
     "nama": "DRILL TARGET ZONA TRAINING",
     "tujuan_utama": "MELATIH PRESISI LEMPARAN SESUAI ARAH TARGET",
-    "gambar": "9.png",
+    "gambar": "assets_generated/model_20.webp",
     "video": "https://drive.google.com/file/d/1paox5yu-kZ-YtG9TlluzUoxP75YDk3Kr/view",
     "perlengkapan": [
       "Lingkaran / Circle 50 Cm = 4 buah",
@@ -1031,7 +1031,7 @@ let segment8 = [
     "model": "MODEL LATIHAN 10 - (Jarak 6 m)",
     "nama": "DRILL GAME SIMULATION",
     "tujuan_utama": "MENSIMULASIKAN KONDISI PERTANDINGAN SEBENARNYA",
-    "gambar": "",
+    "gambar": "assets_generated/model_21.webp",
     "video": "",
     "perlengkapan": [
       "Boka = 1 buah",
@@ -1086,7 +1086,7 @@ let segment8 = [
     "model": "MODEL LATIHAN 10 - (Jarak 7 m)",
     "nama": "DRILL GAME SIMULATION",
     "tujuan_utama": "MENSIMULASIKAN KONDISI PERTANDINGAN SEBENARNYA",
-    "gambar": "",
+    "gambar": "assets_generated/model_22.webp",
     "video": "",
     "perlengkapan": [
       "Boka = 1 buah",
@@ -1141,7 +1141,7 @@ let segment8 = [
     "model": "MODEL LATIHAN 10 - (Jarak 8 m)",
     "nama": "DRILL GAME SIMULATION",
     "tujuan_utama": "MENSIMULASIKAN KONDISI PERTANDINGAN SEBENARNYA",
-    "gambar": "",
+    "gambar": "assets_generated/model_23.webp",
     "video": "",
     "perlengkapan": [
       "Boka = 1 buah",
@@ -1196,7 +1196,62 @@ let segment8 = [
     "model": "MODEL LATIHAN 10 - (Jarak 9 m)",
     "nama": "DRILL GAME SIMULATION",
     "tujuan_utama": "MENSIMULASIKAN KONDISI PERTANDINGAN SEBENARNYA",
-    "gambar": "",
+    "gambar": "assets_generated/model_24.webp",
+    "video": "",
+    "perlengkapan": [
+      "Boka = 1 buah",
+      "Bosi = disesuaikan dengan nomor pertandingan",
+      "Circle = 1"
+    ],
+    "layout_latihan": [
+      "Lapangan Petanque sesuai aturan resmi.",
+      "Sesuaikan atlet dengan nomor pertandingan yang di simulasikan (Single, double / triple)"
+    ],
+    "langkah_langkah": [
+      {
+        "deskripsi": "Diawali dengan lemparan boka (Jack) oleh atlet, seusaikan jarak dengan intruksi.",
+        "tujuan": "",
+        "coaching_point": "",
+        "target": ""
+      },
+      {
+        "deskripsi": "Atlet melakukan pengecekan terhadap situasi lapangan, dropma dan posisi bosi yang akan di tuju.",
+        "tujuan": "",
+        "coaching_point": "",
+        "target": ""
+      },
+      {
+        "deskripsi": "Atlet melakukan lemparan pertama dengan teknik Pointing hasil lemparan berbentuk lengkungan atau kurva fokus untuk mendekatkan bosi ke boka dengan dropma arah yang sudah ditentukan.",
+        "tujuan": "",
+        "coaching_point": "",
+        "target": ""
+      },
+      {
+        "deskripsi": "Pelatih membuat skenario posisi bosi.",
+        "tujuan": "",
+        "coaching_point": "",
+        "target": ""
+      },
+      {
+        "deskripsi": "Atlet menentukan strategi, dengan melakukan pengecekan terhadap skenario posisi bosi yang diberikan pelatih.",
+        "tujuan": "",
+        "coaching_point": "",
+        "target": ""
+      },
+      {
+        "deskripsi": "Atlet melakukan lemparan lanjutan dengan memilih Pointing atau shooting.",
+        "tujuan": "mengintegrasikan teknik dan penentuan Keputusan dalam pertandingan.",
+        "coaching_point": "atlet mampu mengatasi skenario posisi bola yang diberikan pelatih.",
+        "target": "atlet mampu menciptakan point sebanyak mungkin dalam artian bosi atlet mampu mendekati boka (Jack) sebanyak mungkin."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "model": "MODEL LATIHAN 10 - (Jarak 10 m)",
+    "nama": "DRILL GAME SIMULATION",
+    "tujuan_utama": "MENSIMULASIKAN KONDISI PERTANDINGAN SEBENARNYA",
+    "gambar": "assets_generated/model_25.webp",
     "video": "",
     "perlengkapan": [
       "Boka = 1 buah",
@@ -1249,10 +1304,46 @@ let segment8 = [
 ];
 
 segment8.forEach(item => {
-  item.gambar = "10.png";
   item.video = "https://drive.google.com/file/d/1nsArO79GaHog7AY2AanjJE9kIqFpNlQ5/view";
 })
 
 console.log(segment8)
 
 let dataModelLatihan = [...segment1, ...segment2, ...segment3, ...segment4, ...segment5, ...segment6, ...segment7, ...segment8];
+
+// ======================================================
+// OVERRIDE VIDEO (Cukup ubah 10 nilai di bawah ini)
+// - Jika diawali "http" / "https" -> otomatis pakai <iframe> (Google Drive)
+// - Jika path lokal (misal "videos/model_1.mp4") -> otomatis pakai <video>
+// regex mengambil property number dari nama model latihan untuk melakukan pencocokan
+// ======================================================
+const videoOverrideByModel = {
+  1: "https://drive.google.com/file/d/1rE6fGASt4OX-qXQR_74rjcLZbeXH2gk8/view", // ID 1
+  2: "https://drive.google.com/file/d/1em5MASCbbAkGGEkowOzl7z18Fvt4PU0K/view", // ID 2
+  3: "https://drive.google.com/file/d/1MkliBQ-JTUErpewaavfzn5PrnuOHKjWv/view", // ID 3
+  4: "https://drive.google.com/file/d/1rNwrjCoORqpOqdEF08zlCPaCjT6PiLtq/view", // ID 4-6
+  5: "https://drive.google.com/file/d/1PK0SxzsEy2vRX2RiJVqdRdcCloFNVT0R/view", // ID 7
+  6: "https://drive.google.com/file/d/1lYW4DszI1518vFzjeLPSyxRXSMTduW-D/view", // ID 8-9
+  7: "https://drive.google.com/file/d/1DbrHXwU61w9kfxOEb7AdVj3EeFDgIhqL/view", // ID 10-13
+  8: "https://drive.google.com/file/d/19d9L_xNtW__dLv_cyLWBVrFFpIiXF029/view", // ID 14-17
+  9: "https://drive.google.com/file/d/1paox5yu-kZ-YtG9TlluzUoxP75YDk3Kr/view", // ID 18-20
+  10: "https://drive.google.com/file/d/1nsArO79GaHog7AY2AanjJE9kIqFpNlQ5/view" // ID 21-25
+};
+
+function getModelGroupNumber(item) {
+  const modelText = (item.model || "").trim().toUpperCase();
+  if (/MODEL\s+LATIHAN\s+I\b/.test(modelText)) return 1;
+  const match = modelText.match(/MODEL\s+LATIHAN\s+(\d+)/);
+  return match ? parseInt(match[1], 10) : null;
+}
+
+function applyVideoOverrides(items, overrides) {
+  items.forEach(item => {
+    const modelNum = getModelGroupNumber(item);
+    if (modelNum && overrides[modelNum]) {
+      item.video = overrides[modelNum];
+    }
+  });
+}
+
+applyVideoOverrides(dataModelLatihan, videoOverrideByModel);
